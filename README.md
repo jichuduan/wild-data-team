@@ -8,7 +8,11 @@ the project website presents the question, evidence, and limitations.
 
 ## Project overview
 
-- **Research question:** In multi-turn user–ChatGPT conversations, does the tone expressed in user messages become more negative as the conversation proceeds?
+**Research Question:** In multi-turn user–ChatGPT conversations, does the tone expressed in user messages become more negative as the conversation proceeds?
+
+**Secondary Questions:**
+1. How do the length and wording of user messages change across turns?
+2. If tone becomes more negative, is that negativity directed at the AI or at other targets?
 - **Team members:** Yunzhi(Wendy) Zhang, Macy Chen, Wangmeiqi(Maggie) Wei, Jeannette Harris, Jichu Duan
 - **Unit of analysis:** One user message; turn = its position (1–5) in a conversation.
 - **Data source:** [WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M) (AllenAI), English conversations with exactly five user messages.
