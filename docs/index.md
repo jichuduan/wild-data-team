@@ -121,3 +121,4 @@ Negativity directed at the AI rises from 0.6% of messages at turn 1 (2 messages)
 ## References
 
 - Zhao, W., Ren, X., Hessel, J., Cardie, C., Choi, Y., & Deng, Y. (2024). WildChat: 1M ChatGPT Interaction Logs in the Wild. *International Conference on Learning Representations (ICLR)*. Dataset: [allenai/WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M).
+- - Google. Gemini API. [https://ai.google.dev](https://ai.google.dev)
