@@ -18,6 +18,10 @@ We studied whether the tone of user messages becomes more negative over the cour
 
 **Research Question:** In multi-turn user–ChatGPT conversations, does the tone expressed in user messages become more negative as the conversation proceeds?
 
+**Secondary Questions:**
+1. How do the length and wording of user messages change across turns?
+2. If tone becomes more negative, is that negativity directed at the AI or at other targets?
+
 People increasingly use AI chatbots for writing, coding, and everyday tasks. When an answer misses the mark, users may repeat requests, correct the model, or express dissatisfaction. Measuring how user tone shifts within a conversation can reveal friction points in human–AI interaction.
 
 Two terms matter throughout. **Tone** means the emotion expressed in the text of a message, such as thanks or criticism. It is not the same as the topic of the message (a request for a sad poem is not a negative message) or the user's private feelings or overall attitude toward AI. A **turn** is the position of a user message in the conversation, from 1 (first) to 5 (fifth).
@@ -83,6 +87,10 @@ By turn 5, users are reacting to ChatGPT's earlier answers by correcting and red
 
 ### Finding 3: The increase in negativity is directed at the AI
 
+![Share of messages negative toward the AI vs. other targets, by turn](assets/figure_target_by_turn.svg)
+
+*The gray line is the overall share of negative messages from Finding 1. It closely tracks the AI-directed line, showing that the overall increase comes almost entirely from negativity toward the AI.*
+
 | Turn | Negative toward AI | Negative toward other targets |
 |---:|---:|---:|
 | 1 | 0.6% | 1.3% |
@@ -94,6 +102,12 @@ By turn 5, users are reacting to ChatGPT's earlier answers by correcting and red
 *Share of messages Gemini scored as negative, by target. N = 316 conversations at each turn.*
 
 Negativity directed at the AI rises from 0.6% of messages at turn 1 (2 messages) to 8.2% at turn 5 (26 messages), while negativity directed at other people, situations, or the user's own task stays flat at about 1%. The overall decline in tone is therefore driven almost entirely by criticism of ChatGPT's answers, consistent with the rise in correction words in Finding 2. AI-directed negativity is near zero at turn 1 because there is no answer to react to yet.
+
+
+### How the Findings Fit Together
+
+The three findings tell one story. Overall tone becomes slightly more negative by the fifth message (Finding 1), but that increase is not a general drift toward negativity: it comes almost entirely from messages criticizing the AI (Finding 3). At the same time, later messages contain more correction and redirection language such as "not," "again," and "rewrite" (Finding 2). Together, these suggest that as conversations continue, users increasingly react to ChatGPT's earlier answers by pointing out problems and asking for changes. Much of the measured decline in tone may reflect this feedback process rather than growing frustration. This pattern rests on a small number of messages and on Gemini labels that were more often too negative in later turns, so it should be read as a consistent but tentative pattern.
+
 
 ## Interpretation and Limitations
 
@@ -115,10 +129,10 @@ Negativity directed at the AI rises from 0.6% of messages at turn 1 (2 messages)
   1. `notebooks/data_import_cleaning.ipynb`: downloads the sample from Hugging Face and creates `data/wildchat_cleaned_exactly5.json`.
   2. `scripts/llm_sentiment_analysis_v4.py --validation-only`: creates and scores the validation sample (requires a local `GEMINI_API_KEY`; never commit the key).
   3. `scripts/llm_sentiment_analysis_v4.py --all --validation-approved`: scores all eligible messages and produces turn summaries and the figure.
-  4. `notebooks/04_quantitative_findings.ipynb`: message length, word use, negativity by target, and the one-conversation-per-user check (sections 6–7 require the private Gemini label file in `data/private/`).
-- **Data Access:** WildChat-1M is publicly available on Hugging Face. Our cleaned analysis file is in this project's GitHub repository at `data/wildchat_cleaned_exactly5.json`, or you can recreate it by running `notebooks/data_import_cleaning.ipynb`. Gemini outputs and individual-level labels are private and not shared; rerunning the scoring script with a Gemini API key reproduces them, though LLM outputs may vary slightly between runs.
+  4.  `notebooks/04_quantitative_findings.ipynb`: message length, word use, negativity by target, the Finding 3 figure, and the one-conversation-per-user check (these sentiment sections require the private Gemini label file in `data/private/`).
+  5.  **Data Access:** WildChat-1M is publicly available on Hugging Face. Our cleaned analysis file is in this project's GitHub repository at `data/wildchat_cleaned_exactly5.json`, or you can recreate it by running `notebooks/data_import_cleaning.ipynb`. Gemini outputs and individual-level labels are private and not shared; rerunning the scoring script with a Gemini API key reproduces them, though LLM outputs may vary slightly between runs.
 
 ## References
 
 - Zhao, W., Ren, X., Hessel, J., Cardie, C., Choi, Y., & Deng, Y. (2024). WildChat: 1M ChatGPT Interaction Logs in the Wild. *International Conference on Learning Representations (ICLR)*. Dataset: [allenai/WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M).
-- - Google. Gemini API. [https://ai.google.dev](https://ai.google.dev)
+- Google. Gemini API. [https://ai.google.dev](https://ai.google.dev)
