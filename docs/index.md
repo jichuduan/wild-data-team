@@ -19,6 +19,7 @@ We studied whether the tone of user messages becomes more negative over the cour
 **Research Question:** In multi-turn user–ChatGPT conversations, does the tone expressed in user messages become more negative as the conversation proceeds?
 
 **Secondary Questions:**
+
 1. How do the length and wording of user messages change across turns?
 2. If tone becomes more negative, is that negativity directed at the AI or at other targets?
 
@@ -35,9 +36,9 @@ Two terms matter throughout. **Tone** means the emotion expressed in the text of
 
 ## Methods
 
-**Codebook and Human Validation:** We wrote a codebook that scores the tone of each user message on a five-point scale from −2 (clear anger or strong complaint) to +2 (clear praise or emphatic thanks), with 0 for neutral messages such as plain requests, pasted text, code, or role-play. For negative messages, coders also recorded whether the negativity targeted the AI or something else. Two team members independently scored a pilot sample of 46 messages from 10 randomly selected conversations. Before discussing disagreements, they agreed exactly on 87% of messages (Cohen's κ = 0.71; quadratic weighted κ = 0.76). They then resolved disagreements and finalized the codebook (version 4).
+**Codebook and Human Validation:** We wrote a codebook that scores the tone of each user message on a five-point scale from −2 (clear anger or strong complaint) to +2 (clear praise or emphatic thanks), with 0 for neutral messages such as plain requests, pasted text, code, or role-play. For negative messages, coders also recorded whether the negativity targeted the AI or something else. Two team members independently scored a pilot sample of 46 messages from 10 randomly selected conversations. Before discussing disagreements, they agreed exactly on 87% of messages (Cohen's κ = 0.71; quadratic weighted κ = 0.76). They then resolved disagreements and finalized the codebook ([version 4](codebook_v4.md)).
 
-**LLM Scoring:** Gemini 3.5 Flash Lite scored all 1,580 messages using the finalized codebook. Each request contained one conversation's five user messages, labeled by turn, with instructions to score each message on its own. Assistant replies were not included.
+**LLM Scoring:** Gemini 3.5 Flash Lite scored all 1,580 messages using the finalized codebook. Each request contained one conversation's five user messages, labeled by turn, with instructions to score each message on its own. Assistant replies were not included. On the adjudicated pilot, Gemini's scores matched all 46 human labels. Because the pilot is small, we also ran the larger error audit described below.
 
 **Comparisons:** We compared the mean score and the share of negative, neutral, and positive messages at each turn, and separated negative messages by target (AI or other). To focus on change within the same conversation, we also calculated each conversation's turn-5 score minus its turn-1 score and estimated a 95% bootstrap confidence interval for the mean difference. Because some users contribute more than one conversation, we repeated this comparison keeping only one conversation per user.
 
@@ -129,8 +130,24 @@ The three findings tell one story. Overall tone becomes slightly more negative b
   1. `notebooks/data_import_cleaning.ipynb`: downloads the sample from Hugging Face and creates `data/wildchat_cleaned_exactly5.json`.
   2. `scripts/llm_sentiment_analysis_v4.py --validation-only`: creates and scores the validation sample (requires a local `GEMINI_API_KEY`; never commit the key).
   3. `scripts/llm_sentiment_analysis_v4.py --all --validation-approved`: scores all eligible messages and produces turn summaries and the figure.
-  4.  `notebooks/04_quantitative_findings.ipynb`: message length, word use, negativity by target, the Finding 3 figure, and the one-conversation-per-user check (these sentiment sections require the private Gemini label file in `data/private/`).
-  5.  **Data Access:** WildChat-1M is publicly available on Hugging Face. Our cleaned analysis file is in this project's GitHub repository at `data/wildchat_cleaned_exactly5.json`, or you can recreate it by running `notebooks/data_import_cleaning.ipynb`. Gemini outputs and individual-level labels are private and not shared; rerunning the scoring script with a Gemini API key reproduces them, though LLM outputs may vary slightly between runs.
+  4. `notebooks/04_quantitative_findings.ipynb`: message length, word use, negativity by target, the Finding 3 figure, and the one-conversation-per-user check (these sentiment sections require the private Gemini label file in `data/private/`).
+- **Data Access:** WildChat-1M is publicly available on Hugging Face. Our cleaned analysis file is in this project's GitHub repository at `data/wildchat_cleaned_exactly5.json`, or you can recreate it by running `notebooks/data_import_cleaning.ipynb`. Gemini outputs and individual-level labels are private and not shared; rerunning the scoring script with a Gemini API key reproduces them, though LLM outputs may vary slightly between runs.
+
+## Team Roles and Contributions
+
+| Member | Role | Main contributions |
+|---|---|---|
+| Macy Chen | Data collection; data, preprocessing, and ethics | [to fill in] |
+| Yunzhi (Wendy) Zhang | Data collection; data, preprocessing, and ethics; sentiment methods and validation | [to fill in] |
+| Wangmeiqi (Maggie) Wei | Sentiment methods and validation | [to fill in] |
+| Jeannette Harris | Sentiment methods and validation; quantitative findings | [to fill in] |
+| Jichu Duan | Research question, interpretation, limitations, references, website integration, final submission | Research question framing; interpretation and limitations; reference list; website integration and repository hosting; final submission |
+
+All members reviewed the final website and can explain the project as a whole.
+
+## AI Use Disclosure
+
+- **Gemini as a measurement tool.** Gemini 3.5 Flash Lite produced the sentiment scores analyzed on this page, as described under Methods. We validated it against human coding (46-message pilot and 140-label audit) and report its known errors under Limitations.
 
 ## References
 
