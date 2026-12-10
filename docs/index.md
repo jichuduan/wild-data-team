@@ -140,7 +140,7 @@ The three findings tell one story. Overall tone becomes slightly more negative b
 | Macy Chen | Data collection; data, preprocessing, and ethics | [to fill in] |
 | Yunzhi (Wendy) Zhang | Data collection; data, preprocessing, and ethics; sentiment methods and validation | [to fill in] |
 | Wangmeiqi (Maggie) Wei | Sentiment methods and validation | [to fill in] |
-| Jeannette Harris | Sentiment methods and validation; quantitative findings | [to fill in] |
+| Jeannette Harris | Sentiment methods and validation; quantitative findings | Analyzed changes in message length and word usage across conversation turns; examined AI-directed versus non-AI-directed negativity; developed visualizations and interpreted quantitative results for Findings 2 and 3; contributed to writing and organizing the project’s index page.|
 | Jichu Duan | Research question, interpretation, limitations, references, website integration, final submission | Research question framing; interpretation and limitations; reference list; website integration and repository hosting; final submission |
 
 All members reviewed the final website and can explain the project as a whole.
