@@ -84,10 +84,15 @@ Run every command from the repository folder.
    uv run python scripts/llm_sentiment_analysis_v4.py --input data/wildchat_cleaned_exactly5.json --model gemini-3.5-flash-lite --validation-only
    ```
 
-   This selects 10 random conversations (seed 42; 46 eligible messages) for
-   human validation and scores them with Gemini. Two coders score the same
-   messages independently, using `docs/codebook_v4.md`, and adjudicate
-   disagreements.
+   The human pilot used 10 conversations drawn with
+   `random.Random(42).sample(range(432), 10)` from the 432 cleaned
+   conversations (row indices 12, 52, 57, 71, 114, 125, 140, 327, 377, 379).
+   After removing 4 non-English messages, 46 messages remained. Two coders
+   scored them independently using `docs/codebook_v4.md` and adjudicated
+   disagreements; Gemini scored the same 46 messages. (If
+   `llm_results/manual_validation_PRIVATE.csv` does not already exist,
+   `--validation-only` draws its own message-level sample instead, which
+   differs from this pilot.)
 
 3. **Score all messages.** After the validation is approved:
 
