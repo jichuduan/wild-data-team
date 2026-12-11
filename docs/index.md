@@ -128,7 +128,7 @@ The three findings tell one story. Overall tone becomes slightly more negative b
 - **Environment:** Run `uv sync --frozen` from the repository folder.
 - **Run Order:**
   1. `notebooks/data_import_cleaning.ipynb`: downloads the sample from Hugging Face and creates `data/wildchat_cleaned_exactly5.json`.
-  2. `scripts/llm_sentiment_analysis_v4.py --validation-only`: creates and scores the validation sample (requires a local `GEMINI_API_KEY`; never commit the key).
+  2. Human pilot: 10 conversations drawn with `random.Random(42).sample(range(432), 10)`; two coders scored the 46 English messages and adjudicated disagreements, and Gemini scored the same messages (requires a local `GEMINI_API_KEY`; never commit the key).
   3. `scripts/llm_sentiment_analysis_v4.py --all --validation-approved`: scores all eligible messages and produces turn summaries and the figure.
   4. `notebooks/04_quantitative_findings.ipynb`: message length, word use, negativity by target, the Finding 3 figure, and the one-conversation-per-user check (these sentiment sections require the private Gemini label file in `data/private/`).
 - **Data Access:** WildChat-1M is publicly available on Hugging Face. Our cleaned analysis file is in this project's GitHub repository at `data/wildchat_cleaned_exactly5.json`, or you can recreate it by running `notebooks/data_import_cleaning.ipynb`. Gemini outputs and individual-level labels are private and not shared; rerunning the scoring script with a Gemini API key reproduces them, though LLM outputs may vary slightly between runs.
@@ -138,7 +138,7 @@ The three findings tell one story. Overall tone becomes slightly more negative b
 | Member | Role | Main contributions |
 |---|---|---|
 | Macy Chen | Data collection; data, preprocessing, and ethics | [to fill in] |
-| Yunzhi (Wendy) Zhang | Data collection; data, preprocessing, and ethics; sentiment methods and validation | [to fill in] |
+| Yunzhi (Wendy) Zhang | Data collection; data, preprocessing, and ethics; sentiment methods and validation | Worked with Macy to collect and clean the sample, document the process, and protect user privacy; reviewed and revised the cleaning code, sample sizes, and filters; completed the preliminary VADER analysis and checkpoint figures; wrote the sentiment evaluation codebook; reviewed the sentiment evaluation code and error analysis, and made sure the code, codebook and report were consistent. |
 | Wangmeiqi (Maggie) Wei | Sentiment methods and validation | [to fill in] |
 | Jeannette Harris | Sentiment methods and validation; quantitative findings | Analyzed changes in message length and word usage across conversation turns; examined AI-directed versus non-AI-directed negativity; developed visualizations and interpreted quantitative results for Findings 2 and 3; contributed to writing and organizing the project’s index page.|
 | Jichu Duan | Research question, interpretation, limitations, references, website integration, final submission | Research question framing; interpretation and limitations; reference list; website integration and repository hosting; final submission |
