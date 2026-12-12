@@ -127,10 +127,10 @@ A simple notebook-first workflow is:
 4. Create the human validation sample: select 10 conversations at random (seed 42) and include all five user messages from each (50 messages; 46 eligible after exclusions). Two coders score them independently and adjudicate disagreements.
 5. Score all messages (requires the adjudicated validation file):
    ```
-   uv run python scripts/llm_sentiment_analysis_v4.py --input data/wildchat_cleaned_exactly5.json --model gemini-3.5-flash-lite --all --validation-approved
+   uv run python scripts/llm_sentiment_analysis_v4.py --input data/wildchat_cleaned_exactly5.json --model gemini-3.5-flash-lite --all --validation-approved --exclude-c  onversation-index 57 --exclude-conversation-index 119 --exclude-conversation-index 402
    ```
-   The team excluded one medically sensitive and two mixed-language conversations by row index (using `--exclude-conversation-index`).
-6. Outputs are written to `llm_results/` (contains private files; do not commit). The aggregate results used in the report are `docs/turn_summary.csv` and `docs/assets/figure_turn_sentiment.svg`.
+   Excluded source-row indices: **57** (medically sensitive), **119**, and **402** (manual text review found Russian/mixed-language turns despite English metadata). In the original API run, indices 119 and 402 had already been sent to Gemini before this language issue was identified; they were then removed from the final English-only analysis. Including all three indices in a rerun excludes them before scoring and reproduces the final 316-conversation analysis.
+6. The command above runs `scripts/llm_sentiment_analysis_v4.py`, which generates `turn_summary.csv` and `figure_turn_sentiment.svg` under `llm_results/` along with other outputs (that folder contains private files; do not commit). The public report copies are `docs/turn_summary.csv` and `docs/assets/figure_turn_sentiment.svg`.
 
 ## Working together with GitHub
 
