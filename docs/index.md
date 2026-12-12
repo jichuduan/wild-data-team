@@ -137,7 +137,7 @@ The three findings tell one story. Overall tone becomes slightly more negative b
 
 | Member | Role | Main contributions |
 |---|---|---|
-| Macy Chen | Data collection; data, preprocessing, and ethics | [to fill in] |
+| Macy Chen | Data collection; data, preprocessing, and ethics | Developed the initial WildChat data import and cleaning code, which Wendy reviewed and refined; helped prepare the sample and screen conversations for sensitive content; documented the preprocessing steps and how to load the cleaned dataset. |
 | Yunzhi (Wendy) Zhang | Data collection; data, preprocessing, and ethics; sentiment methods and validation | Worked with Macy to collect and clean the sample, document the process, and protect user privacy; reviewed and revised the cleaning code, sample sizes, and filters; completed the preliminary VADER analysis and checkpoint figures; wrote the sentiment evaluation codebook; reviewed the sentiment evaluation code and error analysis, and made sure the code, codebook and report were consistent. |
 | Wangmeiqi (Maggie) Wei | Sentiment methods and validation | [to fill in] |
 | Jeannette Harris | Sentiment methods and validation; quantitative findings | Analyzed changes in message length and word usage across conversation turns; examined AI-directed versus non-AI-directed negativity; developed visualizations and interpreted quantitative results for Findings 2 and 3; contributed to writing and organizing the project’s index page.|
